@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpha Fitness</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="claude:search" content="A one-page website for Alpha Fitness, a gym by Harsh Tomar in Pilibhit. Black and gold page with an elegant uppercase headline and a 3D dumbbell that follows the scroll, an explorable gym floor, a program quiz, BMI and calorie calculators, membership plans and a book-a-visit form. Also called a gym landing page or fitness club homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +38,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;padding:14px max(5vw,16px);trans
 header.solid{background:rgba(5,5,5,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:.12em;text-transform:uppercase;margin-right:auto}
-.logo svg{width:34px;height:34px}
+.logo img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px rgba(232,192,74,.35),0 6px 20px -6px rgba(232,192,74,.5)}
 .links{display:flex;gap:26px;font-size:15px;color:var(--mute)}
 .links a:hover{color:var(--ink)}
 #menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
@@ -227,6 +228,8 @@ footer{background:var(--bg);border-top:1px solid rgba(212,175,55,.3);padding:28p
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 
 
+.crest{width:clamp(120px,14vw,170px);height:auto;margin:0 auto 28px;border-radius:50%;box-shadow:0 0 0 8px rgba(232,192,74,.1),0 30px 80px -20px rgba(232,192,74,.55)}
+.flogo{width:72px;height:72px;border-radius:50%}
 /* phones */
 .mbar{display:none}
 @media(max-width:860px){
@@ -237,7 +240,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 @media(max-width:560px){
  nav{gap:12px}
  .logo{font-size:16px;letter-spacing:.08em;gap:10px}
- .logo svg{width:28px;height:28px}
+ .logo img{width:36px;height:36px}
  .band{padding-block:64px}
  .stage{max-width:250px;margin-top:0;margin-bottom:-10px}
  .hero{min-height:auto;padding-top:80px;padding-bottom:56px}
@@ -283,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header id="top">
  <nav>
   <a class="logo" href="#home" aria-label="Alpha Fitness home">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7a8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7a26"/></linearGradient></defs><path d="M20 1.5 L38.5 20 L20 38.5 L1.5 20Z" fill="none" stroke="url(#lg)" stroke-width="1.4"/><path d="M12.5 28 L20 10 L27.5 28 M15.5 22 H24.5" stroke="url(#lg)" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   <img src="assets/logo-mark.png" width="44" height="44" alt="">
    Alpha Fitness
   </a>
   <div class="links" id="links">
@@ -548,6 +551,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band close" id="end">
  <div class="wrap rv">
+  <img class="crest" src="assets/logo-badge.png" width="160" height="160" alt="Alpha Fitness by Harsh Tomar logo">
   <h2>Your first rep<br><span>starts here.</span></h2>
   <p>Alpha Fitness • Pilibhit</p>
   <a class="btn" href="#visit">Book a visit</a>
@@ -557,7 +561,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <footer>
  <div class="wrap">
-  <span>Alpha Fitness, by Harsh Tomar. Elite training facility, Pilibhit.</span>
+  <img src="assets/logo-badge.png" width="72" height="72" alt="Alpha Fitness logo" class="flogo">
+  <span style="flex:1">Alpha Fitness, by Harsh Tomar. Elite training facility, Pilibhit.</span>
   <a href="#home">Back to top</a>
  </div>
 </footer>
