@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpha Fitness</title>
-<meta name="claude:search" content="A one-page website for Alpha Fitness, a gym by Harsh Tomar in Pilibhit. Black and gold page with an elegant uppercase headline and a spinning 3D dumbbell, followed by programs, the gym floor, the trainer, membership plans and a book-a-visit form. Also called a gym landing page or fitness club homepage.">
+<meta name="claude:search" content="A one-page website for Alpha Fitness, a gym by Harsh Tomar in Pilibhit. Black and gold page with an elegant uppercase headline and a 3D dumbbell that follows the scroll, an explorable gym floor, a program quiz, BMI and calorie calculators, membership plans and a book-a-visit form. Also called a gym landing page or fitness club homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050505;--bg2:#0c0b09;--panel:#0e0d0b;--line:rgba(212,175,55,.2);--ink:#f4efe3;--mute:#a59f90;--acc:#d4af37;--acc2:#f1d78a;--gold:linear-gradient(135deg,#f7e7a8 0%,#d4af37 38%,#a8822a 62%,#f1d78a 100%);--disp:"Cinzel","Trajan Pro",Georgia,serif}
+:root{color-scheme:dark;--bg:#050505;--bg2:#0c0b09;--panel:#0e0d0b;--line:rgba(230,195,90,.34);--ink:#fffaf0;--mute:#d2c8b0;--acc:#e8c04a;--acc2:#ffe08a;--gold:linear-gradient(135deg,#fff1b8 0%,#f0c84e 38%,#c9982c 64%,#ffe08a 100%);--disp:"Cinzel","Trajan Pro",Georgia,serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg,canvas{max-width:100%;display:block}
@@ -64,7 +65,7 @@ nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
 .hero h1{font-size:clamp(40px,6vw,84px);line-height:1.04;font-weight:700}
 .hero h1 span{display:block}
 .hero h1 .a{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(212,175,55,.25))}
-.by{margin:30px 0 36px;font-size:18px;font-weight:300;color:var(--mute);max-width:36ch}
+.by{margin:30px 0 36px;font-size:18px;font-weight:400;color:var(--mute);max-width:36ch}
 .by b{color:var(--ink);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
@@ -99,7 +100,7 @@ main,footer{position:relative;z-index:1}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
 .num{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--acc);margin-bottom:18px}.num::after{content:"";width:48px;height:1px;background:var(--gold)}
 .sh h2{font-size:clamp(34px,4.6vw,64px)}
-.sh p{color:var(--mute);font-size:17px;font-weight:300;max-width:52ch}
+.sh p{color:var(--mute);font-size:17px;font-weight:400;max-width:52ch}
 @media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
 
 /* programs */
@@ -116,11 +117,25 @@ main,footer{position:relative;z-index:1}
 .pnote{margin-top:20px}
 
 /* space */
-.space{background:rgba(14,13,10,.55)}
-.floor{position:relative;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#0e0e10}
+.space{background:rgba(20,17,9,.72);border-block:1px solid rgba(232,192,74,.22)}
+.floor{position:relative;border-radius:4px;overflow:hidden;border:1px solid rgba(232,192,74,.5);background:#0b0a08;box-shadow:0 40px 100px -50px rgba(232,192,74,.45)}
+.art{position:relative}
 .floor svg{width:100%;height:auto}
-.floor .lbl{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
-.floor .lbl h3{font-size:clamp(26px,3.6vw,46px);max-width:14ch}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.spot i{width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(232,192,74,.7);animation:ping 2.2s ease-out infinite}
+.spot i::after{content:"";display:block;width:6px;height:6px;margin:6px;border-radius:50%;background:#0a0804}
+.spot.on i{box-shadow:0 0 0 6px rgba(232,192,74,.35);animation:none;transform:scale(1.2)}
+.spot b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:#0a0804;background:var(--acc2);padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+.spot:hover b,.spot:focus-visible b,.spot.on b{opacity:1}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,192,74,.7)}100%{box-shadow:0 0 0 16px rgba(232,192,74,0)}}
+.floor .lbl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:18px 32px;align-items:center;padding:clamp(18px,3vw,30px);border-top:1px solid rgba(232,192,74,.4);background:linear-gradient(180deg,#14110a,#0b0a08)}
+.eq h4{margin:0 0 4px;font-family:var(--disp);font-weight:600;font-size:clamp(22px,2.6vw,30px);letter-spacing:.03em;color:var(--acc2)}
+.eq p{color:var(--ink);font-size:16px}
+.eq small{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+.works{display:flex;flex-wrap:wrap;gap:8px}
+.works span{padding:6px 12px;border-radius:999px;border:1px solid rgba(232,192,74,.6);color:var(--acc2);font-size:14px;font-weight:600}
+@media(max-width:860px){.floor .lbl{grid-template-columns:minmax(0,1fr)}}
+
 .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(5,5,5,.75);border:1px dashed rgba(241,215,138,.7);color:var(--acc2);font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
 .slot{aspect-ratio:4/3;border-radius:4px;border:1px dashed rgba(212,175,55,.35);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:12px;background:repeating-linear-gradient(135deg,#0d0c0a 0 14px,#0a0908 14px 28px)}
@@ -139,8 +154,40 @@ main,footer{position:relative;z-index:1}
 .tlist li span:first-child{color:var(--mute)}
 @media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
 
+/* tools */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tab:hover{border-color:var(--acc)}
+.tab.on{background:var(--gold);color:#0a0804;border-color:transparent}
+.tool{border:1px solid rgba(232,192,74,.45);border-radius:4px;background:rgba(16,14,9,.9);padding:clamp(22px,4vw,48px);display:grid;gap:22px}
+.tool h3{font-size:clamp(26px,3.4vw,40px)}
+.qprog{height:3px;background:rgba(232,192,74,.2);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.qprog span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.qstep{color:var(--acc);font-weight:600;font-size:14px;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.opt{min-height:64px;text-align:left;padding:16px 18px;border-radius:4px;border:1px solid var(--line);background:#0b0a07;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.opt:hover{border-color:var(--acc);background:#17130a;transform:translateY(-2px)}
+.qres p#qrd{color:var(--mute);font-size:17px;max-width:60ch;margin:12px 0 24px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.fields{display:grid;gap:16px}
+.out{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,48px)}
+.big{font-family:var(--disp);font-weight:700;font-size:clamp(48px,7vw,84px);line-height:1;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab{color:var(--mute);font-size:15px;margin-top:6px}
+#bc{font-size:20px;color:var(--acc2);font-weight:600}
+.scale{position:relative;display:flex;gap:3px;height:12px;margin-top:22px}
+.scale i{border-radius:3px;background:#3b3423}
+.scale i:nth-child(2){background:var(--acc)}
+.scale b{position:absolute;top:-6px;width:4px;height:24px;margin-left:-2px;background:#fffaf0;border-radius:2px;box-shadow:0 0 12px rgba(255,224,138,.8);transition:left .4s}
+.ticks{display:flex;justify-content:space-between;gap:6px;margin-top:10px;font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.split div{border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.split span{display:block;font-size:14px;color:var(--mute)}
+.split b{font-family:var(--disp);font-size:26px;color:var(--acc2)}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.out{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}}
+.plan.pick{outline:2px solid var(--acc2);outline-offset:4px}
+
 /* membership */
-.mem{background:rgba(14,13,10,.55)}
+.mem{background:rgba(20,17,9,.72);border-block:1px solid rgba(232,192,74,.22)}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .plan{display:flex;flex-direction:column;background:rgba(14,13,11,.8);border:1px solid var(--line);border-radius:4px;padding:38px 30px}
 .plan.hot{background:linear-gradient(170deg,rgba(60,46,12,.75),rgba(14,13,11,.85) 55%);border-color:rgba(212,175,55,.8);box-shadow:0 30px 80px -40px rgba(212,175,55,.5)}
@@ -199,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    Alpha Fitness
   </a>
   <div class="links" id="links">
-   <a href="#programs">Programs</a><a href="#space">The space</a><a href="#trainer">Trainer</a><a href="#membership">Membership</a><a href="#visit">Visit</a>
+   <a href="#programs">Programs</a><a href="#space">The space</a><a href="#trainer">Trainer</a><a href="#tools">Tools</a><a href="#membership">Membership</a><a href="#visit">Visit</a>
   </div>
   <a class="btn" href="#visit">Book a visit</a>
   <button id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -258,26 +305,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <p>Racks, free weights and room to move. This is where the work gets done.</p>
   </div>
   <div class="floor rv">
+   <div class="art" id="art">
    <svg viewBox="0 0 1200 600" role="img" aria-label="Drawing of a gym floor with a squat rack, bench and dumbbell rack">
     <defs>
-     <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#d4af37" stop-opacity=".45"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
-     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0e0b"/><stop offset="1" stop-color="#050505"/></linearGradient>
-     <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12110d"/><stop offset="1" stop-color="#070706"/></linearGradient>
-     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#9a9aa2"/><stop offset="1" stop-color="#3a3a40"/></linearGradient>
+     <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#f0c84e" stop-opacity=".7"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c180e"/><stop offset="1" stop-color="#0a0907"/></linearGradient>
+     <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1a10"/><stop offset="1" stop-color="#0b0a07"/></linearGradient>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a6a72"/><stop offset=".5" stop-color="#e4e4ea"/><stop offset="1" stop-color="#55555c"/></linearGradient>
     </defs>
     <rect width="1200" height="600" fill="url(#wall)"/>
     <rect y="380" width="1200" height="220" fill="url(#flr)"/>
-    <g stroke="#26262b" stroke-width="2">
+    <g stroke="#4a3f22" stroke-width="2">
      <path d="M0 380H1200"/><path d="M600 380L120 600M600 380L-200 600M600 380L360 600M600 380L840 600M600 380L1080 600M600 380L1400 600"/>
-     <path d="M0 440H1200M0 520H1200" stroke="#1e1e22"/>
+     <path d="M0 440H1200M0 520H1200" stroke="#3a321b"/>
     </g>
     <!-- lights -->
     <g>
-     <rect x="240" y="0" width="140" height="10" fill="#d4af37"/><path d="M170 10H450L600 380H20Z" fill="url(#lamp)" opacity=".55"/>
-     <rect x="820" y="0" width="140" height="10" fill="#d4af37"/><path d="M750 10H1030L1180 380H600Z" fill="url(#lamp)" opacity=".55"/>
+     <rect x="240" y="0" width="140" height="10" fill="#ffe08a"/><path d="M170 10H450L600 380H20Z" fill="url(#lamp)" opacity=".9"/>
+     <rect x="820" y="0" width="140" height="10" fill="#ffe08a"/><path d="M750 10H1030L1180 380H600Z" fill="url(#lamp)" opacity=".9"/>
     </g>
     <!-- wall text -->
-    <text x="600" y="170" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="96" letter-spacing="10" fill="#d4af37" fill-opacity=".08">ALPHA FITNESS</text>
+    <text x="600" y="170" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="96" letter-spacing="10" fill="#f0c84e" fill-opacity=".2">ALPHA FITNESS</text>
     <!-- squat rack -->
     <g>
      <ellipse cx="300" cy="476" rx="190" ry="16" fill="#000" opacity=".5"/>
@@ -285,14 +333,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
      <rect x="160" y="136" width="276" height="14" fill="url(#steel)"/>
      <g fill="#5c5c64"><circle cx="168" cy="200" r="3"/><circle cx="168" cy="230" r="3"/><circle cx="168" cy="260" r="3"/><circle cx="168" cy="290" r="3"/><circle cx="428" cy="200" r="3"/><circle cx="428" cy="230" r="3"/><circle cx="428" cy="260" r="3"/><circle cx="428" cy="290" r="3"/></g>
      <rect x="110" y="266" width="376" height="8" rx="4" fill="#c7c7cd"/>
-     <rect x="96" y="226" width="26" height="88" rx="6" fill="#18181b" stroke="#d4af37" stroke-width="3"/>
-     <rect x="474" y="226" width="26" height="88" rx="6" fill="#18181b" stroke="#d4af37" stroke-width="3"/>
-     <rect x="80" y="240" width="16" height="60" rx="5" fill="#2a2a30"/><rect x="500" y="240" width="16" height="60" rx="5" fill="#2a2a30"/>
+     <rect x="96" y="226" width="26" height="88" rx="6" fill="#1a160c" stroke="#ffd65c" stroke-width="4"/>
+     <rect x="474" y="226" width="26" height="88" rx="6" fill="#1a160c" stroke="#ffd65c" stroke-width="4"/>
+     <rect x="80" y="240" width="16" height="60" rx="5" fill="#3a3426"/><rect x="500" y="240" width="16" height="60" rx="5" fill="#3a3426"/>
     </g>
     <!-- bench -->
     <g>
      <ellipse cx="640" cy="492" rx="130" ry="12" fill="#000" opacity=".5"/>
-     <rect x="530" y="404" width="220" height="26" rx="10" fill="#1d1d21" stroke="#34343a"/>
+     <rect x="530" y="404" width="220" height="26" rx="10" fill="#1d1a12" stroke="#e8c04a" stroke-width="2"/>
      <rect x="530" y="404" width="220" height="7" rx="4" fill="#3a3a42"/>
      <rect x="560" y="430" width="12" height="58" fill="url(#steel)"/><rect x="708" y="430" width="12" height="58" fill="url(#steel)"/>
      <rect x="540" y="484" width="52" height="8" rx="4" fill="#4a4a52"/><rect x="688" y="484" width="52" height="8" rx="4" fill="#4a4a52"/>
@@ -300,15 +348,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <!-- dumbbell rack -->
     <g>
      <ellipse cx="985" cy="488" rx="175" ry="14" fill="#000" opacity=".5"/>
-     <path d="M830 330H1140L1150 350H820Z" fill="#2a2a30"/><path d="M820 420H1150L1160 440H810Z" fill="#2a2a30"/>
+     <path d="M830 330H1140L1150 350H820Z" fill="#3a3426"/><path d="M820 420H1150L1160 440H810Z" fill="#3a3426"/>
      <rect x="830" y="350" width="10" height="135" fill="url(#steel)"/><rect x="1130" y="350" width="10" height="135" fill="url(#steel)"/>
      <g id="dbrow">
-      <g><rect x="846" y="312" width="12" height="22" rx="3" fill="#1b1b1f" stroke="#d4af37" stroke-width="2"/><rect x="858" y="319" width="22" height="7" fill="#9a9aa2"/><rect x="880" y="312" width="12" height="22" rx="3" fill="#1b1b1f" stroke="#d4af37" stroke-width="2"/></g>
+      <g><rect x="846" y="312" width="12" height="22" rx="3" fill="#1a160c" stroke="#ffd65c" stroke-width="2.5"/><rect x="858" y="319" width="22" height="7" fill="#9a9aa2"/><rect x="880" y="312" width="12" height="22" rx="3" fill="#1a160c" stroke="#ffd65c" stroke-width="2.5"/></g>
      </g>
     </g>
     <g id="dbs"></g>
    </svg>
-   <div class="lbl"><h3>Your gym floor, here</h3><span class="chip">Add real photos of the gym</span></div>
+   </div>
+   <div class="lbl">
+    <div class="eq" aria-live="polite"><h4 id="eqn">Squat rack</h4><p id="eqd"></p><small>Tap a gold dot to explore the floor.</small></div>
+    <div class="works" id="eqw"></div>
+    <span class="chip">Add real photos of the gym</span>
+   </div>
   </div>
   <div class="thumbs rv">
    <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: weights area</div></div>
@@ -344,10 +397,73 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  </div>
 </section>
 
+<section class="band" id="tools">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><div class="num">05 / Your numbers</div><h2>Know where you start</h2></div>
+   <p>Three quick tools to find your starting point. Bring your results to your first visit.</p>
+  </div>
+  <div class="tabs rv" role="tablist">
+   <button class="tab on" role="tab" aria-selected="true" data-t="quiz" id="t-quiz">Find your program</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="bmi" id="t-bmi">BMI check</button>
+   <button class="tab" role="tab" aria-selected="false" data-t="cal" id="t-cal">Daily calories</button>
+  </div>
+  <div class="tool rv" id="p-quiz">
+   <div class="qwrap">
+    <div class="qprog"><span id="qbar"></span></div>
+    <p class="qstep" id="qstep"></p>
+    <h3 id="qq"></h3>
+    <div class="opts" id="qo"></div>
+   </div>
+   <div class="qres" id="qres" hidden>
+    <p class="qstep">Your match</p>
+    <h3 id="qrn"></h3>
+    <p id="qrd"></p>
+    <div class="cta"><a class="btn" href="#visit" id="qbook">Book a visit for this</a><button class="btn ghost" id="qagain" type="button">Start again</button></div>
+   </div>
+  </div>
+  <div class="tool rv" id="p-bmi" hidden>
+   <div class="calc">
+    <div class="fields">
+     <label for="bh">Height (cm)<input id="bh" type="number" inputmode="decimal" min="100" max="230" value="170"></label>
+     <label for="bw">Weight (kg)<input id="bw" type="number" inputmode="decimal" min="25" max="250" value="70"></label>
+    </div>
+    <div class="out">
+     <div class="big" id="bv">24.2</div><div class="lab" id="bc">Healthy range</div>
+     <div class="scale"><i style="flex:18.5"></i><i style="flex:6.5"></i><i style="flex:5"></i><i style="flex:10"></i><b id="bm"></b></div>
+     <div class="ticks"><span>Under 18.5</span><span>18.5 to 24.9</span><span>25 to 29.9</span><span>30+</span></div>
+    </div>
+   </div>
+   <p class="note">General adult ranges from the World Health Organization. BMI doesn't count muscle, so a strong lifter can read high.</p>
+  </div>
+  <div class="tool rv" id="p-cal" hidden>
+   <div class="calc">
+    <div class="fields">
+     <div class="two">
+      <label for="ca">Age<input id="ca" type="number" inputmode="numeric" min="15" max="90" value="25"></label>
+      <label for="cs">Sex<select id="cs"><option value="m">Male</option><option value="f">Female</option></select></label>
+     </div>
+     <div class="two">
+      <label for="ch">Height (cm)<input id="ch" type="number" inputmode="decimal" min="100" max="230" value="170"></label>
+      <label for="cw">Weight (kg)<input id="cw" type="number" inputmode="decimal" min="25" max="250" value="70"></label>
+     </div>
+     <label for="cl">How active are you?<select id="cl"><option value="1.2">Mostly sitting</option><option value="1.375" selected>Train 1 to 3 days a week</option><option value="1.55">Train 3 to 5 days a week</option><option value="1.725">Train 6 to 7 days a week</option></select></label>
+    </div>
+    <div class="out">
+     <div class="lab">To stay the same weight</div>
+     <div class="big" id="cv">2,300</div><div class="lab">calories a day</div>
+     <div class="split"><div><span>To lose fat</span><b id="cl1"></b></div><div><span>To build muscle</span><b id="cl2"></b></div></div>
+    </div>
+   </div>
+   <p class="note">A rough estimate using the Mifflin-St Jeor formula. Your coach can fine-tune it with you.</p>
+  </div>
+ </div>
+</section>
+
 <section class="band mem" id="membership">
  <div class="wrap">
   <div class="sh rv">
-   <div><div class="num">05 / Membership</div><h2>Pick your commitment</h2></div>
+   <div><div class="num">06 / Membership</div><h2>Pick your commitment</h2></div>
    <p>Simple plans. Come in for a visit first and choose the one that fits.</p>
   </div>
   <div class="mgrid" id="mgrid"></div>
@@ -358,7 +474,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="band" id="visit">
  <div class="wrap">
   <div class="sh rv">
-   <div><div class="num">06 / Visit</div><h2>Come see the floor</h2></div>
+   <div><div class="num">07 / Visit</div><h2>Come see the floor</h2></div>
    <p>Drop in, take a look around and talk to Harsh about your goals.</p>
   </div>
   <div class="vgrid">
@@ -430,7 +546,7 @@ const plans=[
  ['3 months','Popular pick'],
  ['12 months','']
 ];
-$('#mgrid').innerHTML=plans.map(p=>`<article class="plan rv${p[1]?' hot':''}">${p[1]?`<span class="pill">${p[1]}</span>`:''}<h3>${p[0]}</h3><div class="price">Price coming soon</div><span class="note">Add price in rupees</span><ul><li>Full gym access</li><li><span class="ph">Add what else is included</span></li></ul><a class="btn${p[1]?'':' ghost'}" href="#visit">Book a visit</a></article>`).join('');
+$('#mgrid').innerHTML=plans.map(p=>`<article class="plan rv${p[1]?' hot':''}">${p[1]?`<span class="pill">${p[1]}</span>`:''}<h3>${p[0]}</h3><div class="price">Price coming soon</div><span class="note">Add price in rupees</span><ul><li>Full gym access</li><li><span class="ph">Add what else is included</span></li></ul><button type="button" class="btn${p[1]?'':' ghost'} choose" data-plan="${p[0]}" style="justify-content:center">Choose ${p[0].toLowerCase()}</button></article>`).join('');
 
 const words=['Alpha Fitness','Pilibhit','by Harsh Tomar','Forge your strongest self'];
 const run=words.map(w=>`<span>${w}</span>`).join('');
@@ -462,6 +578,94 @@ if(!reduce&&'IntersectionObserver' in window){
   if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');el.style.transitionDelay=(el.parentElement.classList.contains('pgrid')||el.parentElement.classList.contains('mgrid')?([...el.parentElement.children].indexOf(el)*90):0)+'ms';io.observe(el)}
  });
 }
+
+/* gym floor hotspots */
+const eq=[
+ ['Squat rack',25,40,'Squats, overhead presses and rack pulls, with safety bars set to your height.',['Legs','Glutes','Core','Back']],
+ ['Flat bench',53,66,'Bench press, dumbbell press, step-ups and rows. One bench, dozens of moves.',['Chest','Shoulders','Triceps']],
+ ['Dumbbell rack',82,52,'Rows, curls, lunges and presses, one side at a time to even out weak spots.',['Full body','Arms','Shoulders']]
+];
+const art=$('#art');
+art.insertAdjacentHTML('beforeend',eq.map((e,i)=>`<button class="spot" type="button" data-i="${i}" style="left:${e[1]}%;top:${e[2]}%" aria-label="${e[0]}"><i></i><b>${e[0]}</b></button>`).join(''));
+const pickEq=i=>{
+ const e=eq[i];$('#eqn').textContent=e[0];$('#eqd').textContent=e[3];
+ $('#eqw').innerHTML=e[4].map(w=>`<span>${w}</span>`).join('');
+ art.querySelectorAll('.spot').forEach((h,j)=>h.classList.toggle('on',j===i));
+};
+art.addEventListener('click',e=>{const h=e.target.closest('.spot');if(h)pickEq(+h.dataset.i)});
+pickEq(0);
+
+/* tool tabs */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);$('#p-'+x.dataset.t).hidden=!on});
+}));
+
+/* program quiz */
+const qs=[
+ ['What do you want most?',[['Get stronger','str'],['Lose fat','burn'],['Coaching just for me','pt'],['Just get started','start']]],
+ ['How much have you trained before?',[['Never or barely','new'],['On and off','some'],['Years of steady training','lots']]],
+ ['How many days a week can you come in?',[['2 or 3','low'],['4 or 5','mid'],['6 or more','high']]]
+];
+const res={
+ str:['Strength','Barbell and free-weight training to get stronger, week by week.','Build strength'],
+ burn:['Fat loss','Conditioning and training that burns fat while keeping muscle.','Lose fat'],
+ pt:['Personal training','One-to-one sessions with a plan built around you.','Not sure yet'],
+ start:['First steps','For first-timers: learn the basics and train safely.','Get fit and healthy']
+};
+let qi=0,qa=[];
+const drawQ=()=>{
+ $('#qbar').style.width=(qi/qs.length*100)+'%';
+ $('#qstep').textContent='Question '+(qi+1)+' of '+qs.length;
+ $('#qq').textContent=qs[qi][0];
+ $('#qo').innerHTML=qs[qi][1].map(o=>`<button type="button" class="opt" data-v="${o[1]}">${o[0]}</button>`).join('');
+};
+const finish=()=>{
+ let k=qa[0];
+ if(qa[1]==='new'&&k!=='pt')k='start';
+ const r=res[k];
+ $('#qbar').style.width='100%';
+ $('.qwrap').hidden=true;$('#qres').hidden=false;
+ $('#qrn').textContent=r[0];
+ $('#qrd').textContent=r[1]+(qa[2]==='low'?' Two or three focused days a week is plenty to start.':qa[2]==='high'?' With six days, build in rest so you keep improving.':' Four or five days gives you room to train each muscle twice a week.');
+ $('#qbook').dataset.goal=r[2];$('#qbook').dataset.prog=r[0];
+};
+$('#qo').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;qa[qi]=b.dataset.v;qi++;qi<qs.length?drawQ():finish()});
+$('#qagain').addEventListener('click',()=>{qi=0;qa=[];$('.qwrap').hidden=false;$('#qres').hidden=true;drawQ()});
+$('#qbook').addEventListener('click',e=>{const g=e.currentTarget.dataset;$('#fgoal').value=g.goal;const n=$('#fnote');if(!n.value.includes(g.prog))n.value=(n.value?n.value+'\n':'')+'Interested in: '+g.prog});
+drawQ();
+
+/* BMI */
+const num=id=>parseFloat($(id).value);
+const bmi=()=>{
+ const h=num('#bh')/100,w=num('#bw');
+ if(!(h>0.9&&w>20)){$('#bv').textContent='--';$('#bc').textContent='Add your height and weight';return}
+ const v=w/(h*h);
+ $('#bv').textContent=v.toFixed(1);
+ $('#bc').textContent=v<18.5?'Below the healthy range':v<25?'Healthy range':v<30?'Above the healthy range':'Well above the healthy range';
+ $('#bm').style.left=Math.max(0,Math.min(100,(v-0)/40*100))+'%';
+};
+['#bh','#bw'].forEach(i=>$(i).addEventListener('input',bmi));bmi();
+
+/* calories */
+const fmt=n=>Math.round(n/10)*10;
+const cal=()=>{
+ const a=num('#ca'),h=num('#ch'),w=num('#cw'),f=+$('#cl').value,m=$('#cs').value==='m';
+ if(!(a>0&&h>0&&w>0)){$('#cv').textContent='--';return}
+ const b=10*w+6.25*h-5*a+(m?5:-161),t=b*f;
+ $('#cv').textContent=fmt(t).toLocaleString('en-IN');
+ $('#cl1').textContent=fmt(Math.max(t-400,b)).toLocaleString('en-IN');
+ $('#cl2').textContent=fmt(t+300).toLocaleString('en-IN');
+};
+['#ca','#ch','#cw','#cl','#cs'].forEach(i=>{$(i).addEventListener('input',cal);$(i).addEventListener('change',cal)});cal();
+
+/* plan picker */
+$('#mgrid').addEventListener('click',e=>{
+ const b=e.target.closest('.choose');if(!b)return;
+ document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('pick',p.contains(b)));
+ const n=$('#fnote'),line='Plan: '+b.dataset.plan;
+ n.value=n.value.replace(/^Plan: .*$/m,'').trim();n.value=(n.value?n.value+'\n':'')+line;
+ document.getElementById('visit').scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
 
 /* form */
 $('#book').addEventListener('submit',e=>{
@@ -531,6 +735,7 @@ try{
   programs:[ .62, .5, .30, .9,  1.2, .6],
   space:   [-.62, .55,.26,-.5,  2.6, .55],
   trainer: [ .68,-.35,.28, .4,  3.9, .55],
+  tools:   [ .7, .62,.22, .2,  4.6, .45],
   membership:[-.7,.45,.24,-.8,  5.2, .55],
   visit:   [ .72, .6, .22, .6,  6.4, .5],
   end:     [ 0,  .48, .5,  .1,  7.9, 1]
@@ -539,6 +744,7 @@ try{
   programs:[ .55, .62,.55, .9,  1.2, .45],
   space:   [-.55, .65,.5, -.5,  2.6, .4],
   trainer: [ .5, .62,.5,  .4,  3.9, .45],
+  tools:   [ .55,.7, .45, .2,  4.6, .3],
   membership:[-.5,.66,.5,-.8,  5.2, .4],
   visit:   [ .5, .66,.45, .6,  6.4, .35],
   end:     [ 0,  .45,.9,  .1,  7.9, 1]
