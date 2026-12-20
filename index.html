@@ -69,7 +69,7 @@ nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
 .by b{color:var(--ink);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
-#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .25s}
+#gl{position:fixed;top:0;left:0;z-index:0;pointer-events:none;transition:opacity .25s}
 main,footer{position:relative;z-index:1}
 #grab{position:absolute;inset:0;cursor:grab;touch-action:pan-y;z-index:2}
 #grab:active{cursor:grabbing}
@@ -225,6 +225,47 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 .close p{color:var(--mute);margin:24px auto 32px;font-size:18px}
 footer{background:var(--bg);border-top:1px solid rgba(212,175,55,.3);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+
+
+/* phones */
+.mbar{display:none}
+@media(max-width:860px){
+ .mbar{display:flex;justify-content:center;position:fixed;left:16px;right:16px;bottom:14px;z-index:40;box-shadow:0 14px 40px -10px rgba(0,0,0,.9);transition:transform .35s,opacity .35s}
+ .mbar.away{transform:translateY(140%);opacity:0;pointer-events:none}
+ footer{padding-bottom:96px}
+}
+@media(max-width:560px){
+ nav{gap:12px}
+ .logo{font-size:16px;letter-spacing:.08em;gap:10px}
+ .logo svg{width:28px;height:28px}
+ .band{padding-block:64px}
+ .stage{max-width:250px;margin-top:0;margin-bottom:-10px}
+ .hero{min-height:auto;padding-top:80px;padding-bottom:56px}
+ .tag{font-size:13px;margin-bottom:16px}
+ .by{margin:20px 0 26px;font-size:17px}
+ .cta .btn{flex:1 1 100%;justify-content:center}
+ .sh{margin-bottom:28px}
+ .tname{font-size:clamp(30px,9vw,44px)}
+ .portrait{outline-offset:6px}
+ .tlist li{flex-direction:column;gap:2px}
+ .spot b{display:none}
+ .floor .lbl{gap:14px}
+ .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .tab{min-height:52px;padding:6px 8px;font-size:14px;line-height:1.25;border-radius:12px}
+ .tool{padding:20px 16px}
+ .opt{min-height:56px}
+ .qres .cta .btn{flex:1 1 100%}
+ .ticks{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ .ticks span:nth-child(2){color:var(--acc2)}
+ .split b{font-size:22px}
+ .plan{padding:28px 22px}
+ .fact{grid-template-columns:32px minmax(0,1fr);gap:12px;padding:18px 0}
+ .fact p{font-size:17px}
+ form{padding:20px 16px}
+ .close h2{font-size:clamp(30px,9vw,44px)}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){.logo{font-size:15px;letter-spacing:.05em}}
 
 /* reveal */
 .rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -520,6 +561,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <a href="#home">Back to top</a>
  </div>
 </footer>
+<a class="btn mbar away" id="mbar" href="#visit">Book a visit</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -667,6 +709,15 @@ $('#mgrid').addEventListener('click',e=>{
  document.getElementById('visit').scrollIntoView({behavior:reduce?'auto':'smooth'});
 });
 
+/* phone booking bar */
+{
+ const bar=$('#mbar'),seen=new Set();
+ if('IntersectionObserver' in window){
+  const bo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.classList.toggle('away',seen.size>0||scrollY<innerHeight*.6)});
+  ['#visit','footer','#home'].forEach(q=>bo.observe($(q)));
+ }
+}
+
 /* form */
 $('#book').addEventListener('submit',e=>{
  e.preventDefault();
@@ -684,7 +735,7 @@ try{
  if(!window.THREE)throw 0;
  const T=THREE;
  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,2));
+ const small=innerWidth<760;r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
  r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
  const sc=new T.Scene();
  const cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,14);
@@ -709,7 +760,7 @@ try{
  const red=new T.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:.24,emissive:0x2a1f05,emissiveIntensity:.35});
 
  const db=new T.Group(),spin=new T.Group();spin.add(db);sc.add(spin);
- const cyl=(rt,h,seg,m)=>{const ms=new T.Mesh(new T.CylinderGeometry(rt,rt,h,seg,1),m);ms.rotation.z=Math.PI/2;return ms};
+ const cyl=(rt,h,seg,m)=>{const ms=new T.Mesh(new T.CylinderGeometry(rt,rt,h,small&&seg>6?24:seg,1),m);ms.rotation.z=Math.PI/2;return ms};
  db.add(cyl(.2,2.6,48,knurl));
  for(const s of[-1,1]){
   const collar=cyl(.32,.22,48,red);collar.position.x=s*1.38;db.add(collar);
@@ -741,18 +792,18 @@ try{
   end:     [ 0,  .48, .5,  .1,  7.9, 1]
  };
  const phone={
-  programs:[ .55, .62,.55, .9,  1.2, .45],
-  space:   [-.55, .65,.5, -.5,  2.6, .4],
-  trainer: [ .5, .62,.5,  .4,  3.9, .45],
-  tools:   [ .55,.7, .45, .2,  4.6, .3],
-  membership:[-.5,.66,.5,-.8,  5.2, .4],
-  visit:   [ .5, .66,.45, .6,  6.4, .35],
-  end:     [ 0,  .45,.9,  .1,  7.9, 1]
+  programs:[ .62, .74,.4, .9,  1.2, .22],
+  space:   [-.62, .76,.38,-.5,  2.6, .2],
+  trainer: [ .62, .74,.38, .4,  3.9, .2],
+  tools:   [ .62, .76,.36, .2,  4.6, .18],
+  membership:[-.62,.76,.38,-.8, 5.2, .2],
+  visit:   [ .62, .78,.34, .6,  6.4, .16],
+  end:     [ 0,  .42,.8,  .1,  7.9, .9]
  };
  let stops=[],vw=1,vh=1,worldH=1,worldW=1;
  const size=()=>{
   vw=innerWidth;vh=innerHeight;
-  r.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();
+  r.setSize(vw,vh);cam.aspect=vw/vh;cam.updateProjectionMatrix();
   worldH=2*cam.position.z*Math.tan(cam.fov*Math.PI/360);worldW=worldH*cam.aspect;
   const top=scrollY,sb=stage.getBoundingClientRect();
   const hx=((sb.left+sb.width/2)/vw)*2-1,hy=-(((sb.top+top+sb.height/2)/vh)*2-1);
@@ -780,6 +831,7 @@ try{
  },{passive:true});
  const up=()=>{drag=false};grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up);
 
+ if(matchMedia('(pointer: coarse)').matches)$('#hint').textContent='Swipe to spin';
  const clock=new T.Clock();
  const loop=()=>{
   requestAnimationFrame(loop);
