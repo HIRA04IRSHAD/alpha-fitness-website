@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Fitness</title>
+<meta name="claude:search" content="A one-page website for Alpha Fitness, a gym by Harsh Tomar in Pilibhit. Black and gold page with an elegant uppercase headline and a spinning 3D dumbbell, followed by programs, the gym floor, the trainer, membership plans and a book-a-visit form. Also called a gym landing page or fitness club homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--bg2:#0c0b09;--panel:#0e0d0b;--line:rgba(212,175,55,.2);--ink:#f4efe3;--mute:#a59f90;--acc:#d4af37;--acc2:#f1d78a;--gold:linear-gradient(135deg,#f7e7a8 0%,#d4af37 38%,#a8822a 62%,#f1d78a 100%);--disp:"Cinzel","Trajan Pro",Georgia,serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg,canvas{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:.03em;line-height:1.08;margin:0;text-transform:uppercase}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(80px,11vw,160px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid #e6c766;background:var(--gold);background-size:160% 160%;color:#0a0804;cursor:pointer;letter-spacing:.02em;transition:transform .3s,box-shadow .3s,background-position .6s}
+.btn:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 12px 34px -12px rgba(212,175,55,.8)}
+.btn.ghost{background:transparent;color:var(--acc2);border-color:rgba(212,175,55,.55)}
+.btn.ghost:hover{border-color:var(--acc2);background:rgba(212,175,55,.08);box-shadow:none}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ph{color:var(--acc2);border-bottom:1px dashed var(--acc2)}
+.note{font-size:13px;color:var(--mute)}
+.note b{color:var(--acc2);font-weight:600}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:50;padding:14px max(5vw,16px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(5,5,5,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:.12em;text-transform:uppercase;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:26px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+#menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+#menu svg{width:22px;height:22px}
+@media(max-width:860px){
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,5,5,.97);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 18px}
+ .links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+ header.open .links{display:flex}
+ header.open{background:rgba(5,5,5,.97)}
+ #menu{display:inline-flex}
+ nav .btn{display:none}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding-top:96px;padding-bottom:48px;overflow:hidden;
+ background:radial-gradient(60% 55% at 72% 48%,rgba(212,175,55,.22),transparent 70%),radial-gradient(40% 40% at 10% 100%,rgba(241,215,138,.08),transparent 70%)}
+.hero::before{content:"";position:absolute;inset:auto 0 0;height:42%;background:
+ linear-gradient(to top,var(--bg) 0,transparent 60%),
+ repeating-linear-gradient(90deg,rgba(212,175,55,.06) 0 1px,transparent 1px 80px),
+ repeating-linear-gradient(0deg,rgba(212,175,55,.06) 0 1px,transparent 1px 40px);
+ transform:perspective(500px) rotateX(58deg);transform-origin:bottom;pointer-events:none}
+.hgrid{position:relative;max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:22px}
+.tag{letter-spacing:.06em}.tag i{width:28px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(40px,6vw,84px);line-height:1.04;font-weight:700}
+.hero h1 span{display:block}
+.hero h1 .a{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(212,175,55,.25))}
+.by{margin:30px 0 36px;font-size:18px;font-weight:300;color:var(--mute);max-width:36ch}
+.by b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;aspect-ratio:1/1;width:100%;max-width:640px;justify-self:end}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;transition:opacity .25s}
+main,footer{position:relative;z-index:1}
+#grab{position:absolute;inset:0;cursor:grab;touch-action:pan-y;z-index:2}
+#grab:active{cursor:grabbing}
+#fallback{position:absolute;inset:6%;display:none}
+.ring{position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(212,175,55,.14);pointer-events:none}
+.ring.b{inset:2%;border-style:dashed;border-color:rgba(212,175,55,.25);animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap;pointer-events:none}
+.scrollcue{position:absolute;left:max(5vw,16px);bottom:24px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.scrollcue i{width:1px;height:36px;background:linear-gradient(var(--acc),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+ .stage{justify-self:center;max-width:340px;order:-1;margin-top:-10px;margin-bottom:-30px}
+ .hero{padding-top:84px}
+ .hero h1{font-size:clamp(38px,10vw,72px)}
+ .scrollcue{display:none}
+}
+
+/* ticker */
+.ticker{position:relative;z-index:1;border-block:1px solid rgba(212,175,55,.45);background:#050505;color:var(--acc2);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:48px;padding:18px 0;font-family:var(--disp);font-weight:500;letter-spacing:.14em;font-size:clamp(16px,2vw,22px);text-transform:uppercase;animation:tick 60s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:40px}
+.ticker span{gap:48px}.ticker span::after{content:"";width:7px;height:7px;border:1px solid var(--acc);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.num{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;letter-spacing:.06em;color:var(--acc);margin-bottom:18px}.num::after{content:"";width:48px;height:1px;background:var(--gold)}
+.sh h2{font-size:clamp(34px,4.6vw,64px)}
+.sh p{color:var(--mute);font-size:17px;font-weight:300;max-width:52ch}
+@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
+
+/* programs */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;background:rgba(14,13,11,.8);border:1px solid var(--line);border-radius:4px;padding:30px 26px 28px;overflow:hidden;transition:transform .5s,border-color .5s,background .5s}
+.card:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.7);background:rgba(24,20,10,.85)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(241,215,138,.7),transparent);opacity:0;transition:opacity .5s}.card:hover::before{opacity:1}
+.card svg{width:44px;height:44px;margin-bottom:56px;color:var(--acc)}
+.card h3{font-size:22px;margin-bottom:12px}
+.card p{color:var(--mute);font-size:15px}
+.card .k{position:absolute;top:24px;right:24px;font-family:var(--disp);font-size:44px;line-height:1;color:rgba(212,175,55,.14)}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pgrid{grid-template-columns:minmax(0,1fr)}.card svg{margin-bottom:28px}}
+.pnote{margin-top:20px}
+
+/* space */
+.space{background:rgba(14,13,10,.55)}
+.floor{position:relative;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#0e0e10}
+.floor svg{width:100%;height:auto}
+.floor .lbl{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+.floor .lbl h3{font-size:clamp(26px,3.6vw,46px);max-width:14ch}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(5,5,5,.75);border:1px dashed rgba(241,215,138,.7);color:var(--acc2);font-size:14px;font-weight:600;backdrop-filter:blur(6px)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.slot{aspect-ratio:4/3;border-radius:4px;border:1px dashed rgba(212,175,55,.35);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:12px;background:repeating-linear-gradient(135deg,#0d0c0a 0 14px,#0a0908 14px 28px)}
+.slot svg{width:32px;height:32px;margin:0 auto 8px;color:rgba(212,175,55,.5)}
+@media(max-width:600px){.thumbs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.thumbs .slot:last-child{display:none}}
+
+/* trainer */
+.tgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:radial-gradient(70% 60% at 50% 35%,rgba(212,175,55,.22),transparent 70%),linear-gradient(#141210,#070706);outline:1px solid rgba(212,175,55,.25);outline-offset:10px;border:1px solid var(--line)}
+.portrait svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:78%}
+.portrait .chip{position:absolute;top:18px;left:18px}
+.tname{font-size:clamp(40px,5.6vw,80px)}
+.trole{font-size:18px;color:var(--acc2);font-weight:400;font-style:italic;margin:14px 0 22px}
+.tlist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.tlist li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.tlist li span:first-child{color:var(--mute)}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
+
+/* membership */
+.mem{background:rgba(14,13,10,.55)}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:rgba(14,13,11,.8);border:1px solid var(--line);border-radius:4px;padding:38px 30px}
+.plan.hot{background:linear-gradient(170deg,rgba(60,46,12,.75),rgba(14,13,11,.85) 55%);border-color:rgba(212,175,55,.8);box-shadow:0 30px 80px -40px rgba(212,175,55,.5)}
+.plan .pill{align-self:flex-start;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;background:var(--gold);color:#0a0804;margin-bottom:18px}
+.plan h3{font-size:28px}
+.price{font-family:var(--disp);font-size:clamp(26px,2.6vw,32px);margin:24px 0 6px;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px;color:var(--mute);font-size:15px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border:1px solid var(--acc);transform:rotate(45deg)}
+.plan .btn{justify-content:center}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* visit */
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.fact svg{width:24px;height:24px;color:var(--acc);margin-top:2px}
+.fact h3{font-family:"Manrope",sans-serif;text-transform:none;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:4px}
+.fact p{font-size:18px;font-weight:400}
+form{background:rgba(14,13,11,.86);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;align-content:start}
+form h3{font-size:30px}
+label{display:grid;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#080807;border:1px solid rgba(212,175,55,.22);border-radius:2px;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#msg{display:none;padding:14px 16px;border-radius:2px;background:rgba(241,215,138,.1);border:1px solid rgba(241,215,138,.4);font-size:15px}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* big close */
+.close{text-align:center;padding-top:clamp(160px,22vw,280px);background:radial-gradient(50% 70% at 50% 100%,rgba(212,175,55,.28),transparent 70%)}
+.close h2{font-size:clamp(36px,7vw,96px);line-height:1.08}
+.close h2 span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.close p{color:var(--mute);margin:24px auto 32px;font-size:18px}
+footer{background:var(--bg);border-top:1px solid rgba(212,175,55,.3);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+
+/* reveal */
+.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(40px)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .rv.pre{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<canvas id="gl" aria-label="3D dumbbell, drag it in the top section to spin"></canvas>
+<header id="top">
+ <nav>
+  <a class="logo" href="#home" aria-label="Alpha Fitness home">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7a8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7a26"/></linearGradient></defs><path d="M20 1.5 L38.5 20 L20 38.5 L1.5 20Z" fill="none" stroke="url(#lg)" stroke-width="1.4"/><path d="M12.5 28 L20 10 L27.5 28 M15.5 22 H24.5" stroke="url(#lg)" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   Alpha Fitness
+  </a>
+  <div class="links" id="links">
+   <a href="#programs">Programs</a><a href="#space">The space</a><a href="#trainer">Trainer</a><a href="#membership">Membership</a><a href="#visit">Visit</a>
+  </div>
+  <a class="btn" href="#visit">Book a visit</a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </nav>
+</header>
+
+<main>
+<section class="hero band" id="home">
+ <div class="hgrid">
+  <div>
+   <div class="tag"><i></i>Elite training facility • Pilibhit</div>
+   <h1><span>Forge your</span><span class="a">strongest</span><span>self.</span></h1>
+   <p class="by">Alpha Fitness, <b>by Harsh Tomar</b>.</p>
+   <div class="cta">
+    <a class="btn" href="#visit">Book a visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn ghost" href="#membership">See membership</a>
+   </div>
+  </div>
+  <div class="stage" id="stage">
+   <div class="ring b"></div><div class="ring"></div>
+   <div id="grab" aria-hidden="true"></div>
+   <svg id="fallback" viewBox="0 0 400 400" aria-hidden="true">
+    <defs><linearGradient id="fm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d9dd"/><stop offset=".5" stop-color="#6d6d74"/><stop offset="1" stop-color="#2b2b30"/></linearGradient>
+    <linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#121214"/></linearGradient></defs>
+    <g transform="rotate(-24 200 200)">
+     <rect x="110" y="188" width="180" height="24" rx="6" fill="url(#fm)"/>
+     <rect x="58" y="120" width="58" height="160" rx="14" fill="url(#fr)" stroke="#d4af37" stroke-width="3"/>
+     <rect x="284" y="120" width="58" height="160" rx="14" fill="url(#fr)" stroke="#d4af37" stroke-width="3"/>
+     <rect x="40" y="150" width="22" height="100" rx="8" fill="url(#fm)"/>
+     <rect x="338" y="150" width="22" height="100" rx="8" fill="url(#fm)"/>
+    </g>
+   </svg>
+   <div class="hint" id="hint">Drag to spin</div>
+  </div>
+ </div>
+ <div class="scrollcue"><i></i>Scroll</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="programs">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><div class="num">02 / Programs</div><h2>Train with a plan</h2></div>
+   <p>Every session at Alpha Fitness has a purpose. Pick the track that matches your goal and we will build from there.</p>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="note pnote"><b>Sample programs.</b> Swap these four for the real list and a line on each.</p>
+ </div>
+</section>
+
+<section class="band space" id="space">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><div class="num">03 / The space</div><h2>Built for heavy days</h2></div>
+   <p>Racks, free weights and room to move. This is where the work gets done.</p>
+  </div>
+  <div class="floor rv">
+   <svg viewBox="0 0 1200 600" role="img" aria-label="Drawing of a gym floor with a squat rack, bench and dumbbell rack">
+    <defs>
+     <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#d4af37" stop-opacity=".45"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0e0b"/><stop offset="1" stop-color="#050505"/></linearGradient>
+     <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12110d"/><stop offset="1" stop-color="#070706"/></linearGradient>
+     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#9a9aa2"/><stop offset="1" stop-color="#3a3a40"/></linearGradient>
+    </defs>
+    <rect width="1200" height="600" fill="url(#wall)"/>
+    <rect y="380" width="1200" height="220" fill="url(#flr)"/>
+    <g stroke="#26262b" stroke-width="2">
+     <path d="M0 380H1200"/><path d="M600 380L120 600M600 380L-200 600M600 380L360 600M600 380L840 600M600 380L1080 600M600 380L1400 600"/>
+     <path d="M0 440H1200M0 520H1200" stroke="#1e1e22"/>
+    </g>
+    <!-- lights -->
+    <g>
+     <rect x="240" y="0" width="140" height="10" fill="#d4af37"/><path d="M170 10H450L600 380H20Z" fill="url(#lamp)" opacity=".55"/>
+     <rect x="820" y="0" width="140" height="10" fill="#d4af37"/><path d="M750 10H1030L1180 380H600Z" fill="url(#lamp)" opacity=".55"/>
+    </g>
+    <!-- wall text -->
+    <text x="600" y="170" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="96" letter-spacing="10" fill="#d4af37" fill-opacity=".08">ALPHA FITNESS</text>
+    <!-- squat rack -->
+    <g>
+     <ellipse cx="300" cy="476" rx="190" ry="16" fill="#000" opacity=".5"/>
+     <rect x="160" y="140" width="16" height="340" fill="url(#steel)"/><rect x="420" y="140" width="16" height="340" fill="url(#steel)"/>
+     <rect x="160" y="136" width="276" height="14" fill="url(#steel)"/>
+     <g fill="#5c5c64"><circle cx="168" cy="200" r="3"/><circle cx="168" cy="230" r="3"/><circle cx="168" cy="260" r="3"/><circle cx="168" cy="290" r="3"/><circle cx="428" cy="200" r="3"/><circle cx="428" cy="230" r="3"/><circle cx="428" cy="260" r="3"/><circle cx="428" cy="290" r="3"/></g>
+     <rect x="110" y="266" width="376" height="8" rx="4" fill="#c7c7cd"/>
+     <rect x="96" y="226" width="26" height="88" rx="6" fill="#18181b" stroke="#d4af37" stroke-width="3"/>
+     <rect x="474" y="226" width="26" height="88" rx="6" fill="#18181b" stroke="#d4af37" stroke-width="3"/>
+     <rect x="80" y="240" width="16" height="60" rx="5" fill="#2a2a30"/><rect x="500" y="240" width="16" height="60" rx="5" fill="#2a2a30"/>
+    </g>
+    <!-- bench -->
+    <g>
+     <ellipse cx="640" cy="492" rx="130" ry="12" fill="#000" opacity=".5"/>
+     <rect x="530" y="404" width="220" height="26" rx="10" fill="#1d1d21" stroke="#34343a"/>
+     <rect x="530" y="404" width="220" height="7" rx="4" fill="#3a3a42"/>
+     <rect x="560" y="430" width="12" height="58" fill="url(#steel)"/><rect x="708" y="430" width="12" height="58" fill="url(#steel)"/>
+     <rect x="540" y="484" width="52" height="8" rx="4" fill="#4a4a52"/><rect x="688" y="484" width="52" height="8" rx="4" fill="#4a4a52"/>
+    </g>
+    <!-- dumbbell rack -->
+    <g>
+     <ellipse cx="985" cy="488" rx="175" ry="14" fill="#000" opacity=".5"/>
+     <path d="M830 330H1140L1150 350H820Z" fill="#2a2a30"/><path d="M820 420H1150L1160 440H810Z" fill="#2a2a30"/>
+     <rect x="830" y="350" width="10" height="135" fill="url(#steel)"/><rect x="1130" y="350" width="10" height="135" fill="url(#steel)"/>
+     <g id="dbrow">
+      <g><rect x="846" y="312" width="12" height="22" rx="3" fill="#1b1b1f" stroke="#d4af37" stroke-width="2"/><rect x="858" y="319" width="22" height="7" fill="#9a9aa2"/><rect x="880" y="312" width="12" height="22" rx="3" fill="#1b1b1f" stroke="#d4af37" stroke-width="2"/></g>
+     </g>
+    </g>
+    <g id="dbs"></g>
+   </svg>
+   <div class="lbl"><h3>Your gym floor, here</h3><span class="chip">Add real photos of the gym</span></div>
+  </div>
+  <div class="thumbs rv">
+   <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: weights area</div></div>
+   <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: cardio area</div></div>
+   <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: entrance or front</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="trainer">
+ <div class="wrap tgrid">
+  <div class="portrait rv">
+   <span class="chip">Add Harsh's photo</span>
+   <svg viewBox="0 0 300 340" aria-hidden="true">
+    <defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c31"/><stop offset="1" stop-color="#0f0f11"/></linearGradient></defs>
+    <circle cx="150" cy="92" r="52" fill="url(#sil)"/>
+    <path d="M150 150c-30 0-52 8-74 20-34 18-52 50-58 100l-4 70h272l-4-70c-6-50-24-82-58-100-22-12-44-20-74-20z" fill="url(#sil)"/>
+    <path d="M96 176c-16 30-20 70-18 110M204 176c16 30 20 70 18 110" stroke="#d4af37" stroke-opacity=".35" stroke-width="2" fill="none"/>
+   </svg>
+  </div>
+  <div class="rv">
+   <div class="num">04 / The trainer</div>
+   <h2 class="tname">Harsh Tomar</h2>
+   <p class="trole">The person behind Alpha Fitness</p>
+   <p style="color:var(--mute);font-size:17px;max-width:56ch"><span class="ph">Add a short bio</span>: how long Harsh has been training, what he specialises in, and why he started Alpha Fitness.</p>
+   <ul class="tlist">
+    <li><span>Role</span><span class="ph">Add title, for example founder or head coach</span></li>
+    <li><span>Experience</span><span class="ph">Add years</span></li>
+    <li><span>Certifications</span><span class="ph">Add if any</span></li>
+    <li><span>Instagram</span><span class="ph">Add handle</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band mem" id="membership">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><div class="num">05 / Membership</div><h2>Pick your commitment</h2></div>
+   <p>Simple plans. Come in for a visit first and choose the one that fits.</p>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+  <p class="note pnote"><b>Sample plans.</b> Plan names, prices and what each includes are still to come.</p>
+ </div>
+</section>
+
+<section class="band" id="visit">
+ <div class="wrap">
+  <div class="sh rv">
+   <div><div class="num">06 / Visit</div><h2>Come see the floor</h2></div>
+   <p>Drop in, take a look around and talk to Harsh about your goals.</p>
+  </div>
+  <div class="vgrid">
+   <div class="facts rv">
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h3>Address</h3><p><span class="ph">Add street address</span>, Pilibhit, Uttar Pradesh</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Opening hours</h3><p class="ph">Add days and times</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><h3>Phone and WhatsApp</h3><p class="ph">Add phone number</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><h3>Instagram</h3><p class="ph">Add handle</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M12 3v18"/></svg><div><h3>Directions</h3><p class="ph">Add Google Maps link</p></div></div>
+   </div>
+   <form id="book" class="rv" novalidate>
+    <h3>Book a visit</h3>
+    <div class="two">
+     <label for="fname">Your name<input id="fname" name="fname" autocomplete="name" required></label>
+     <label for="fphone">Phone<input id="fphone" name="fphone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    </div>
+    <div class="two">
+     <label for="fday">Preferred day<input id="fday" name="fday" type="date"></label>
+     <label for="ftime">Time of day<select id="ftime" name="ftime"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+    </div>
+    <label for="fgoal">Your goal<select id="fgoal" name="fgoal"><option>Build strength</option><option>Lose fat</option><option>Get fit and healthy</option><option>Not sure yet</option></select></label>
+    <label for="fnote">Anything else<textarea id="fnote" name="fnote"></textarea></label>
+    <button class="btn" type="submit" style="justify-content:center">Request a visit</button>
+    <div id="msg" role="status"></div>
+    <p class="note"><b>Not connected yet.</b> This form needs to be linked to WhatsApp, email or a sheet before it sends anything.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band close" id="end">
+ <div class="wrap rv">
+  <h2>Your first rep<br><span>starts here.</span></h2>
+  <p>Alpha Fitness • Pilibhit</p>
+  <a class="btn" href="#visit">Book a visit</a>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Alpha Fitness, by Harsh Tomar. Elite training facility, Pilibhit.</span>
+  <a href="#home">Back to top</a>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* content */
+const ico={
+ str:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 24h32"/><rect x="10" y="14" width="6" height="20" rx="2"/><rect x="32" y="14" width="6" height="20" rx="2"/><path d="M5 19v10M43 19v10"/></svg>',
+ burn:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M24 43c-8 0-13-5.5-13-12.5C11 22 19 18 19 9c6 3 9 8 9 13 2-2 3-4 3-7 5 4 6 10 6 15.5C37 37.5 32 43 24 43z"/><path d="M24 43c-3.5 0-6-2.5-6-6 0-4 4-6 4-10 3 2 8 5 8 10 0 3.5-2.5 6-6 6z"/></svg>',
+ pt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="14" r="6"/><circle cx="34" cy="18" r="5"/><path d="M6 42c0-8 5-14 12-14s12 6 12 14M28 30c2-2 4-3 6-3 5 0 8 5 8 11"/></svg>',
+ start:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h8V30h8V20h8V10h12"/><path d="M36 4l6 6-6 6"/></svg>'
+};
+const programs=[
+ ['str','Strength','Barbell and free-weight training to get stronger, week by week.'],
+ ['burn','Fat loss','Conditioning and training that burns fat while keeping muscle.'],
+ ['pt','Personal training','One-to-one sessions with a plan built around you.'],
+ ['start','First steps','For first-timers: learn the basics and train safely.']
+];
+$('#pgrid').innerHTML=programs.map((p,i)=>`<article class="card rv"><span class="k">0${i+1}</span>${ico[p[0]]}<h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+
+const plans=[
+ ['Monthly',''],
+ ['3 months','Popular pick'],
+ ['12 months','']
+];
+$('#mgrid').innerHTML=plans.map(p=>`<article class="plan rv${p[1]?' hot':''}">${p[1]?`<span class="pill">${p[1]}</span>`:''}<h3>${p[0]}</h3><div class="price">Price coming soon</div><span class="note">Add price in rupees</span><ul><li>Full gym access</li><li><span class="ph">Add what else is included</span></li></ul><a class="btn${p[1]?'':' ghost'}" href="#visit">Book a visit</a></article>`).join('');
+
+const words=['Alpha Fitness','Pilibhit','by Harsh Tomar','Forge your strongest self'];
+const run=words.map(w=>`<span>${w}</span>`).join('');
+$('#tick').innerHTML=run+run+run+run;
+
+/* dumbbell rack row in the drawing */
+{
+ const row=$('#dbrow').innerHTML;let out='';
+ for(let r=0;r<2;r++)for(let i=0;i<6;i++){const x=i*48,y=r*90;out+=`<g transform="translate(${x} ${y})">${row}</g>`}
+ $('#dbs').innerHTML=out;$('#dbrow').innerHTML='';
+}
+
+/* nav */
+const head=$('#top'),menu=$('#menu');
+menu.addEventListener('click',()=>{const o=head.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{head.classList.remove('open');menu.setAttribute('aria-expanded',false)}));
+const onScroll=()=>{
+ const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ $('#prog').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+ head.classList.toggle('solid',h.scrollTop>40);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal: only items below the fold animate in */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach((el,i)=>{
+  if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');el.style.transitionDelay=(el.parentElement.classList.contains('pgrid')||el.parentElement.classList.contains('mgrid')?([...el.parentElement.children].indexOf(el)*90):0)+'ms';io.observe(el)}
+ });
+}
+
+/* form */
+$('#book').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('#fname').value.trim(),p=$('#fphone').value.trim(),m=$('#msg');
+ m.style.display='block';
+ if(!n||!p){m.textContent='Please add your name and phone number.';return}
+ m.textContent='Thanks, '+n+'. Bookings are not connected yet, so nothing was sent. Once the gym adds a phone number, this will go straight to them.';
+});
+
+/* 3D dumbbell: one fixed object that travels down the page with the scroll */
+const cv=$('#gl'),fb=$('#fallback'),grab=$('#grab'),stage=$('#stage');
+const useFallback=()=>{cv.style.display='none';grab.style.display='none';fb.style.display='block';$('#hint').style.display='none'};
+let ok=false;
+try{
+ if(!window.THREE)throw 0;
+ const T=THREE;
+ const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));
+ r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
+ const sc=new T.Scene();
+ const cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,14);
+
+ const ec=document.createElement('canvas');ec.width=512;ec.height=256;
+ const g=ec.getContext('2d');
+ let gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2a2a2e');gr.addColorStop(.45,'#0c0c0d');gr.addColorStop(1,'#050505');
+ g.fillStyle=gr;g.fillRect(0,0,512,256);
+ g.fillStyle='#fff6dc';g.fillRect(60,40,120,26);g.fillRect(330,30,90,20);
+ g.fillStyle='#d4af37';g.fillRect(0,120,512,10);g.fillRect(220,60,40,90);
+ const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;
+ const pm=new T.PMREMGenerator(r);sc.environment=pm.fromEquirectangular(et).texture;
+
+ const kc=document.createElement('canvas');kc.width=kc.height=128;const k=kc.getContext('2d');
+ k.fillStyle='#808080';k.fillRect(0,0,128,128);k.strokeStyle='#ffffff';k.lineWidth=2;
+ for(let i=-128;i<256;i+=8){k.beginPath();k.moveTo(i,0);k.lineTo(i+128,128);k.stroke();k.beginPath();k.moveTo(i+128,0);k.lineTo(i,128);k.stroke()}
+ const kt=new T.CanvasTexture(kc);kt.wrapS=kt.wrapT=T.RepeatWrapping;kt.repeat.set(6,2);
+
+ const chrome=new T.MeshStandardMaterial({color:0xd8d8de,metalness:1,roughness:.22});
+ const knurl=new T.MeshStandardMaterial({color:0xb9b9c0,metalness:1,roughness:.42,bumpMap:kt,bumpScale:.025});
+ const rubber=new T.MeshStandardMaterial({color:0x0c0b0a,metalness:.35,roughness:.38,envMapIntensity:1});
+ const red=new T.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:.24,emissive:0x2a1f05,emissiveIntensity:.35});
+
+ const db=new T.Group(),spin=new T.Group();spin.add(db);sc.add(spin);
+ const cyl=(rt,h,seg,m)=>{const ms=new T.Mesh(new T.CylinderGeometry(rt,rt,h,seg,1),m);ms.rotation.z=Math.PI/2;return ms};
+ db.add(cyl(.2,2.6,48,knurl));
+ for(const s of[-1,1]){
+  const collar=cyl(.32,.22,48,red);collar.position.x=s*1.38;db.add(collar);
+  const head=cyl(1.05,1.15,6,rubber);head.position.x=s*2.08;head.rotation.x=Math.PI/6;db.add(head);
+  const band=cyl(1.07,.08,6,red);band.position.x=s*1.58;band.rotation.x=Math.PI/6;db.add(band);
+  const cap=cyl(.55,.06,48,red);cap.position.x=s*2.68;db.add(cap);
+  const capr=cyl(.3,.08,48,red);capr.position.x=s*2.72;db.add(capr);
+ }
+
+ const key=new T.DirectionalLight(0xfff1d6,2.2);key.position.set(-4,6,6);sc.add(key);
+ const rim=new T.PointLight(0xe8c25a,3.4,30,2);rim.position.set(4,-1,-3);sc.add(rim);
+ const rim2=new T.PointLight(0xf1d78a,1.6,30,2);rim2.position.set(-5,-3,2);sc.add(rim2);
+ sc.add(new T.AmbientLight(0xffffff,.25));
+
+ const sh=document.createElement('canvas');sh.width=sh.height=128;const s2=sh.getContext('2d');
+ const rg=s2.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(0,0,0,.75)');rg.addColorStop(1,'rgba(0,0,0,0)');s2.fillStyle=rg;s2.fillRect(0,0,128,128);
+ const shadow=new T.Mesh(new T.PlaneGeometry(7,1.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));
+ shadow.position.y=-2.4;shadow.rotation.x=-Math.PI/2;spin.add(shadow);
+
+ /* poses: x,y in screen units (-1..1), size (1 = dumbbell spans the whole width), tilt, turn, opacity */
+ const LEN=5.7;
+ const desk={
+  programs:[ .62, .5, .30, .9,  1.2, .6],
+  space:   [-.62, .55,.26,-.5,  2.6, .55],
+  trainer: [ .68,-.35,.28, .4,  3.9, .55],
+  membership:[-.7,.45,.24,-.8,  5.2, .55],
+  visit:   [ .72, .6, .22, .6,  6.4, .5],
+  end:     [ 0,  .48, .5,  .1,  7.9, 1]
+ };
+ const phone={
+  programs:[ .55, .62,.55, .9,  1.2, .45],
+  space:   [-.55, .65,.5, -.5,  2.6, .4],
+  trainer: [ .5, .62,.5,  .4,  3.9, .45],
+  membership:[-.5,.66,.5,-.8,  5.2, .4],
+  visit:   [ .5, .66,.45, .6,  6.4, .35],
+  end:     [ 0,  .45,.9,  .1,  7.9, 1]
+ };
+ let stops=[],vw=1,vh=1,worldH=1,worldW=1;
+ const size=()=>{
+  vw=innerWidth;vh=innerHeight;
+  r.setSize(vw,vh,false);cam.aspect=vw/vh;cam.updateProjectionMatrix();
+  worldH=2*cam.position.z*Math.tan(cam.fov*Math.PI/360);worldW=worldH*cam.aspect;
+  const top=scrollY,sb=stage.getBoundingClientRect();
+  const hx=((sb.left+sb.width/2)/vw)*2-1,hy=-(((sb.top+top+sb.height/2)/vh)*2-1);
+  const hs=Math.min(sb.width*.92,sb.height*1.25)/vw;
+  const P=vw<760?phone:desk;
+  stops=[[0,[hx,hy,hs,0,0,1]]];
+  for(const id in P){const el=document.getElementById(id);if(el)stops.push([Math.max(1,el.getBoundingClientRect().top+top-vh*.3),P[id]])}
+  stops.sort((a,b)=>a[0]-b[0]);
+ };
+ addEventListener('resize',size);size();
+ document.fonts&&document.fonts.ready.then(size);addEventListener('load',size);
+
+ const ease=t=>t*t*(3-2*t);
+ const pose=y=>{
+  if(y<=stops[0][0])return stops[0][1];
+  for(let i=1;i<stops.length;i++)if(y<stops[i][0]){const[a,pa]=stops[i-1],[b,pb]=stops[i],t=ease((y-a)/(b-a));return pa.map((v,j)=>v+(pb[j]-v)*t)}
+  return stops[stops.length-1][1];
+ };
+
+ let tx=.35,ty=-.5,vx=0,vy=0,drag=false,lx=0,ly=0,px=0,py=0,cur=null;
+ grab.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;grab.setPointerCapture(e.pointerId);$('#hint').style.opacity=0});
+ addEventListener('pointermove',e=>{
+  px=e.clientX/vw-.5;py=e.clientY/vh-.5;
+  if(!drag)return;vy=(e.clientX-lx)*.006;vx=(e.clientY-ly)*.004;lx=e.clientX;ly=e.clientY;
+ },{passive:true});
+ const up=()=>{drag=false};grab.addEventListener('pointerup',up);grab.addEventListener('pointercancel',up);
+
+ const clock=new T.Clock();
+ const loop=()=>{
+  requestAnimationFrame(loop);
+  const t=clock.getElapsedTime(),y=scrollY;
+  let p=pose(y);
+  if(reduce){p=stops[0][1].slice();cv.style.opacity=y>vh*.7?0:1}
+  /* glide toward the target so fast scrolling still looks smooth */
+  if(!cur)cur=p.slice();else cur=cur.map((v,j)=>v+(p[j]-v)*(reduce?1:.12));
+  ty+=vy+(reduce?0:.004);tx+=vx;vx*=.92;vy*=.92;
+  tx=Math.max(-.9,Math.min(1.1,tx));
+  const sc2=cur[2]*worldW/LEN;
+  spin.scale.setScalar(sc2);
+  spin.position.set(cur[0]*worldW/2,cur[1]*worldH/2+(reduce?0:Math.sin(t*1.2)*.08*sc2),0);
+  db.rotation.y=ty+px*.4+cur[4];
+  db.rotation.x=tx+py*.3+cur[3]*.6;
+  db.rotation.z=-.35+cur[3]*.3+(reduce?0:Math.sin(t*.8)*.04);
+  shadow.material.opacity=Math.max(0,1-y/vh);
+  if(!reduce)cv.style.opacity=cur[5];
+  r.render(sc,cam);
+ };
+ loop();ok=true;
+}catch(e){ok=false}
+if(!ok)useFallback();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
