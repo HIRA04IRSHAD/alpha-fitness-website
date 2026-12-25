@@ -721,46 +721,6 @@ $('#mgrid').addEventListener('click',e=>{
  document.getElementById('visit').scrollIntoView({behavior:reduce?'auto':'smooth'});
 });
 
-/* content from Sanity: set the project ID here; empty or unreachable means the text above stays */
-const SANITY={projectId:'y8ztmd1y',dataset:'production',apiVersion:'2025-02-19'};
-const setText=(id,v)=>{const el=document.getElementById(id);if(el&&v){el.textContent=v;el.classList.remove('ph')}};
-const img=u=>typeof u==='string'&&u.startsWith('https://cdn.sanity.io/')?u:'';
-const applyContent=d=>{
- const st=d.s||{};
- setText('s-tag',st.tagline);setText('s-h1',st.headlineTop);setText('s-h2',st.headlineGold);setText('s-h3',st.headlineBottom);setText('s-sub',st.subline);
- if(st.ticker&&st.ticker.length)renderTicker(st.ticker);
- if(d.programs&&d.programs.length)renderPrograms(d.programs);
- if(d.plans&&d.plans.length)renderPlans(d.plans);
- if(d.timings&&d.timings.length){const h=$('#c-hours');h.classList.remove('ph');h.classList.add('hours');h.innerHTML=d.timings.map(t=>`<span>${esc(t.days)}${t.hours?': '+esc(t.hours):''}</span>`).join('')}
- const tr=d.trainer||{};
- setText('t-name',tr.name);setText('t-bio',tr.bio);setText('t-role',tr.role);setText('t-exp',tr.experience);setText('t-cert',tr.certifications);
- if(tr.role)$('.trole').textContent=tr.role;
- if(tr.instagram)setText('t-ig','@'+String(tr.instagram).replace(/^@/,''));
- if(img(tr.photo)){const p=$('#portrait');p.querySelectorAll('svg,.chip').forEach(e=>e.remove());const i=new Image();i.className='real';i.alt=tr.name||'Trainer';i.src=img(tr.photo)+'?w=800&auto=format';p.appendChild(i)}
- const g=(d.gallery||[]).filter(x=>img(x.url));
- if(g.length){$('#thumbs').innerHTML=g.map(x=>`<div class="slot photo"><img src="${esc(img(x.url))}?w=700&auto=format" alt="${esc(x.caption||'Alpha Fitness')}" loading="lazy">${x.caption?`<span>${esc(x.caption)}</span>`:''}</div>`).join('');document.querySelectorAll('.floor .chip').forEach(c=>c.remove())}
- const c=d.contact||{};
- setText('c-addr',c.address);
- if(c.phone){const el=$('#c-phone');el.classList.remove('ph');el.innerHTML=`<a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a>`}
- const ig=c.instagram&&String(c.instagram).replace(/^@/,'');
- if(ig&&/^[\w.]+$/.test(ig)){const el=$('#c-ig');el.classList.remove('ph');el.innerHTML=`<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">@${esc(ig)}</a>`}
- if(c.mapsUrl&&/^https:\/\//.test(c.mapsUrl)){const el=$('#c-map');el.classList.remove('ph');el.innerHTML=`<a href="${esc(c.mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>`}
- const wa=c.whatsapp&&String(c.whatsapp).replace(/\D/g,'');
- if(wa&&wa.length>=10){window.AF_WHATSAPP=wa;$('#f-note').innerHTML='<b>Sends on WhatsApp.</b> Your request opens in WhatsApp, ready to send to the gym.'}
- dispatchEvent(new Event('resize'));
-};
-if(/^[a-z0-9]+$/.test(SANITY.projectId)){
- const q=`{"s":*[_id=="siteSettings"][0]{tagline,headlineTop,headlineGold,headlineBottom,subline,ticker},
- "programs":*[_type=="program"]|order(order asc){title,description,icon},
- "plans":*[_type=="plan"]|order(order asc){name,price,priceNote,features,badge},
- "timings":*[_type=="timing"]|order(order asc){days,hours},
- "trainer":*[_id=="trainer"][0]{name,role,bio,experience,certifications,instagram,"photo":photo.asset->url},
- "gallery":*[_type=="galleryPhoto"]|order(order asc){caption,"url":image.asset->url},
- "contact":*[_id=="contact"][0]{address,phone,whatsapp,instagram,mapsUrl}}`;
- fetch(`https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?query=${encodeURIComponent(q)}`)
-  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>j&&j.result&&applyContent(j.result)).catch(()=>{});
-}
-
 /* phone booking bar */
 {
  const bar=$('#mbar'),seen=new Set();
