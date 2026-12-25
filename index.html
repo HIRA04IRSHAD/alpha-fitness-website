@@ -230,6 +230,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 .crest{width:clamp(120px,14vw,170px);height:auto;margin:0 auto 28px;border-radius:50%;box-shadow:0 0 0 8px rgba(232,192,74,.1),0 30px 80px -20px rgba(232,192,74,.55)}
 .flogo{width:72px;height:72px;border-radius:50%}
+.slot.photo{padding:0;border:1px solid rgba(232,192,74,.45);background:none;overflow:hidden;position:relative}
+.slot.photo img{width:100%;height:100%;object-fit:cover}
+.slot.photo span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(5,5,5,.75);color:var(--acc2);font-size:13px;font-weight:600}
+.portrait img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fact a{color:var(--acc2);border-bottom:1px solid rgba(255,224,138,.5)}
+.hours{display:grid;gap:2px}
 /* phones */
 .mbar{display:none}
 @media(max-width:860px){
@@ -301,9 +307,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="hero band" id="home">
  <div class="hgrid">
   <div>
-   <div class="tag"><i></i>Elite training facility • Pilibhit</div>
-   <h1><span>Forge your</span><span class="a">strongest</span><span>self.</span></h1>
-   <p class="by">Alpha Fitness, <b>by Harsh Tomar</b>.</p>
+   <div class="tag"><i></i><span id="s-tag">Elite training facility • Pilibhit</span></div>
+   <h1><span id="s-h1">Forge your</span><span class="a" id="s-h2">strongest</span><span id="s-h3">self.</span></h1>
+   <p class="by" id="s-sub">Alpha Fitness, <b>by Harsh Tomar</b>.</p>
    <div class="cta">
     <a class="btn" href="#visit">Book a visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="btn ghost" href="#membership">See membership</a>
@@ -407,7 +413,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <span class="chip">Add real photos of the gym</span>
    </div>
   </div>
-  <div class="thumbs rv">
+  <div class="thumbs rv" id="thumbs">
    <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: weights area</div></div>
    <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: cardio area</div></div>
    <div class="slot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>Add photo: entrance or front</div></div>
@@ -417,7 +423,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="band" id="trainer">
  <div class="wrap tgrid">
-  <div class="portrait rv">
+  <div class="portrait rv" id="portrait">
    <span class="chip">Add Harsh's photo</span>
    <svg viewBox="0 0 300 340" aria-hidden="true">
     <defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c31"/><stop offset="1" stop-color="#0f0f11"/></linearGradient></defs>
@@ -428,14 +434,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
   <div class="rv">
    <div class="num">04 / The trainer</div>
-   <h2 class="tname">Harsh Tomar</h2>
+   <h2 class="tname" id="t-name">Harsh Tomar</h2>
    <p class="trole">The person behind Alpha Fitness</p>
-   <p style="color:var(--mute);font-size:17px;max-width:56ch"><span class="ph">Add a short bio</span>: how long Harsh has been training, what he specialises in, and why he started Alpha Fitness.</p>
+   <p id="t-bio" style="color:var(--mute);font-size:17px;max-width:56ch"><span class="ph">Add a short bio</span>: how long Harsh has been training, what he specialises in, and why he started Alpha Fitness.</p>
    <ul class="tlist">
-    <li><span>Role</span><span class="ph">Add title, for example founder or head coach</span></li>
-    <li><span>Experience</span><span class="ph">Add years</span></li>
-    <li><span>Certifications</span><span class="ph">Add if any</span></li>
-    <li><span>Instagram</span><span class="ph">Add handle</span></li>
+    <li><span>Role</span><span class="ph" id="t-role">Add title, for example founder or head coach</span></li>
+    <li><span>Experience</span><span class="ph" id="t-exp">Add years</span></li>
+    <li><span>Certifications</span><span class="ph" id="t-cert">Add if any</span></li>
+    <li><span>Instagram</span><span class="ph" id="t-ig">Add handle</span></li>
    </ul>
   </div>
  </div>
@@ -523,11 +529,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
   <div class="vgrid">
    <div class="facts rv">
-    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h3>Address</h3><p><span class="ph">Add street address</span>, Pilibhit, Uttar Pradesh</p></div></div>
-    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Opening hours</h3><p class="ph">Add days and times</p></div></div>
-    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><h3>Phone and WhatsApp</h3><p class="ph">Add phone number</p></div></div>
-    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><h3>Instagram</h3><p class="ph">Add handle</p></div></div>
-    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M12 3v18"/></svg><div><h3>Directions</h3><p class="ph">Add Google Maps link</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h3>Address</h3><p><span class="ph" id="c-addr">Add street address</span>, Pilibhit, Uttar Pradesh</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h3>Opening hours</h3><p class="ph" id="c-hours">Add days and times</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><h3>Phone and WhatsApp</h3><p class="ph" id="c-phone">Add phone number</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><h3>Instagram</h3><p class="ph" id="c-ig">Add handle</p></div></div>
+    <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l9-3 9 3v12l-9 3-9-3z"/><path d="M12 3v18"/></svg><div><h3>Directions</h3><p class="ph" id="c-map">Add Google Maps link</p></div></div>
    </div>
    <form id="book" class="rv" novalidate>
     <h3>Book a visit</h3>
@@ -543,7 +549,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <label for="fnote">Anything else<textarea id="fnote" name="fnote"></textarea></label>
     <button class="btn" type="submit" style="justify-content:center">Request a visit</button>
     <div id="msg" role="status"></div>
-    <p class="note"><b>Not connected yet.</b> This form needs to be linked to WhatsApp, email or a sheet before it sends anything.</p>
+    <p class="note" id="f-note"><b>Not connected yet.</b> This form needs to be linked to WhatsApp, email or a sheet before it sends anything.</p>
    </form>
   </div>
  </div>
@@ -580,24 +586,25 @@ const ico={
  pt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="18" cy="14" r="6"/><circle cx="34" cy="18" r="5"/><path d="M6 42c0-8 5-14 12-14s12 6 12 14M28 30c2-2 4-3 6-3 5 0 8 5 8 11"/></svg>',
  start:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h8V30h8V20h8V10h12"/><path d="M36 4l6 6-6 6"/></svg>'
 };
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const programs=[
- ['str','Strength','Barbell and free-weight training to get stronger, week by week.'],
- ['burn','Fat loss','Conditioning and training that burns fat while keeping muscle.'],
- ['pt','Personal training','One-to-one sessions with a plan built around you.'],
- ['start','First steps','For first-timers: learn the basics and train safely.']
+ {icon:'str',title:'Strength',description:'Barbell and free-weight training to get stronger, week by week.'},
+ {icon:'burn',title:'Fat loss',description:'Conditioning and training that burns fat while keeping muscle.'},
+ {icon:'pt',title:'Personal training',description:'One-to-one sessions with a plan built around you.'},
+ {icon:'start',title:'First steps',description:'For first-timers: learn the basics and train safely.'}
 ];
-$('#pgrid').innerHTML=programs.map((p,i)=>`<article class="card rv"><span class="k">0${i+1}</span>${ico[p[0]]}<h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+const renderPrograms=list=>{$('#pgrid').innerHTML=list.map((p,i)=>`<article class="card rv"><span class="k">${String(i+1).padStart(2,'0')}</span>${ico[p.icon]||ico.str}<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></article>`).join('')};
+renderPrograms(programs);
 
-const plans=[
- ['Monthly',''],
- ['3 months','Popular pick'],
- ['12 months','']
-];
-$('#mgrid').innerHTML=plans.map(p=>`<article class="plan rv${p[1]?' hot':''}">${p[1]?`<span class="pill">${p[1]}</span>`:''}<h3>${p[0]}</h3><div class="price">Price coming soon</div><span class="note">Add price in rupees</span><ul><li>Full gym access</li><li><span class="ph">Add what else is included</span></li></ul><button type="button" class="btn${p[1]?'':' ghost'} choose" data-plan="${p[0]}" style="justify-content:center">Choose ${p[0].toLowerCase()}</button></article>`).join('');
+const plans=[{name:'Monthly'},{name:'3 months',badge:'Popular pick'},{name:'12 months'}];
+const renderPlans=list=>{$('#mgrid').innerHTML=list.map(p=>{
+ const b=p.badge,feat=p.features&&p.features.length?p.features.map(f=>`<li>${esc(f)}</li>`).join(''):'<li>Full gym access</li><li><span class="ph">Add what else is included</span></li>';
+ return `<article class="plan rv${b?' hot':''}">${b?`<span class="pill">${esc(b)}</span>`:''}<h3>${esc(p.name)}</h3><div class="price">${p.price?esc(p.price):'Price coming soon'}</div><span class="note">${p.price?esc(p.priceNote||''):'Add price in rupees'}</span><ul>${feat}</ul><button type="button" class="btn${b?'':' ghost'} choose" data-plan="${esc(p.name)}" style="justify-content:center">Choose ${esc(String(p.name||'').toLowerCase())}</button></article>`}).join('')};
+renderPlans(plans);
 
 const words=['Alpha Fitness','Pilibhit','by Harsh Tomar','Forge your strongest self'];
-const run=words.map(w=>`<span>${w}</span>`).join('');
-$('#tick').innerHTML=run+run+run+run;
+const renderTicker=w=>{const run=w.map(x=>`<span>${esc(x)}</span>`).join('');$('#tick').innerHTML=run+run+run+run};
+renderTicker(words);
 
 /* dumbbell rack row in the drawing */
 {
@@ -714,6 +721,46 @@ $('#mgrid').addEventListener('click',e=>{
  document.getElementById('visit').scrollIntoView({behavior:reduce?'auto':'smooth'});
 });
 
+/* content from Sanity: set the project ID here; empty or unreachable means the text above stays */
+const SANITY={projectId:'',dataset:'production',apiVersion:'2025-02-19'};
+const setText=(id,v)=>{const el=document.getElementById(id);if(el&&v){el.textContent=v;el.classList.remove('ph')}};
+const img=u=>typeof u==='string'&&u.startsWith('https://cdn.sanity.io/')?u:'';
+const applyContent=d=>{
+ const st=d.s||{};
+ setText('s-tag',st.tagline);setText('s-h1',st.headlineTop);setText('s-h2',st.headlineGold);setText('s-h3',st.headlineBottom);setText('s-sub',st.subline);
+ if(st.ticker&&st.ticker.length)renderTicker(st.ticker);
+ if(d.programs&&d.programs.length)renderPrograms(d.programs);
+ if(d.plans&&d.plans.length)renderPlans(d.plans);
+ if(d.timings&&d.timings.length){const h=$('#c-hours');h.classList.remove('ph');h.classList.add('hours');h.innerHTML=d.timings.map(t=>`<span>${esc(t.days)}${t.hours?': '+esc(t.hours):''}</span>`).join('')}
+ const tr=d.trainer||{};
+ setText('t-name',tr.name);setText('t-bio',tr.bio);setText('t-role',tr.role);setText('t-exp',tr.experience);setText('t-cert',tr.certifications);
+ if(tr.role)$('.trole').textContent=tr.role;
+ if(tr.instagram)setText('t-ig','@'+String(tr.instagram).replace(/^@/,''));
+ if(img(tr.photo)){const p=$('#portrait');p.querySelectorAll('svg,.chip').forEach(e=>e.remove());const i=new Image();i.className='real';i.alt=tr.name||'Trainer';i.src=img(tr.photo)+'?w=800&auto=format';p.appendChild(i)}
+ const g=(d.gallery||[]).filter(x=>img(x.url));
+ if(g.length){$('#thumbs').innerHTML=g.map(x=>`<div class="slot photo"><img src="${esc(img(x.url))}?w=700&auto=format" alt="${esc(x.caption||'Alpha Fitness')}" loading="lazy">${x.caption?`<span>${esc(x.caption)}</span>`:''}</div>`).join('');document.querySelectorAll('.floor .chip').forEach(c=>c.remove())}
+ const c=d.contact||{};
+ setText('c-addr',c.address);
+ if(c.phone){const el=$('#c-phone');el.classList.remove('ph');el.innerHTML=`<a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a>`}
+ const ig=c.instagram&&String(c.instagram).replace(/^@/,'');
+ if(ig&&/^[\w.]+$/.test(ig)){const el=$('#c-ig');el.classList.remove('ph');el.innerHTML=`<a href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">@${esc(ig)}</a>`}
+ if(c.mapsUrl&&/^https:\/\//.test(c.mapsUrl)){const el=$('#c-map');el.classList.remove('ph');el.innerHTML=`<a href="${esc(c.mapsUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>`}
+ const wa=c.whatsapp&&String(c.whatsapp).replace(/\D/g,'');
+ if(wa&&wa.length>=10){window.AF_WHATSAPP=wa;$('#f-note').innerHTML='<b>Sends on WhatsApp.</b> Your request opens in WhatsApp, ready to send to the gym.'}
+ dispatchEvent(new Event('resize'));
+};
+if(/^[a-z0-9]+$/.test(SANITY.projectId)){
+ const q=`{"s":*[_id=="siteSettings"][0]{tagline,headlineTop,headlineGold,headlineBottom,subline,ticker},
+ "programs":*[_type=="program"]|order(order asc){title,description,icon},
+ "plans":*[_type=="plan"]|order(order asc){name,price,priceNote,features,badge},
+ "timings":*[_type=="timing"]|order(order asc){days,hours},
+ "trainer":*[_id=="trainer"][0]{name,role,bio,experience,certifications,instagram,"photo":photo.asset->url},
+ "gallery":*[_type=="galleryPhoto"]|order(order asc){caption,"url":image.asset->url},
+ "contact":*[_id=="contact"][0]{address,phone,whatsapp,instagram,mapsUrl}}`;
+ fetch(`https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}?query=${encodeURIComponent(q)}`)
+  .then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>j&&j.result&&applyContent(j.result)).catch(()=>{});
+}
+
 /* phone booking bar */
 {
  const bar=$('#mbar'),seen=new Set();
@@ -729,6 +776,11 @@ $('#book').addEventListener('submit',e=>{
  const n=$('#fname').value.trim(),p=$('#fphone').value.trim(),m=$('#msg');
  m.style.display='block';
  if(!n||!p){m.textContent='Please add your name and phone number.';return}
+ if(window.AF_WHATSAPP){
+  const t=['Hi, I would like to book a visit to Alpha Fitness.','Name: '+n,'Phone: '+p,$('#fday').value?'Day: '+$('#fday').value:'','Time: '+$('#ftime').value,'Goal: '+$('#fgoal').value,$('#fnote').value.trim()].filter(Boolean).join('\n');
+  const a=document.createElement('a');a.href='https://wa.me/'+window.AF_WHATSAPP+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  m.textContent='Thanks, '+n+'. WhatsApp opens with your request filled in. Press send there to book.';return;
+ }
  m.textContent='Thanks, '+n+'. Bookings are not connected yet, so nothing was sent. Once the gym adds a phone number, this will go straight to them.';
 });
 
