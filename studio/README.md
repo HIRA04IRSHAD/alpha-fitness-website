@@ -5,7 +5,7 @@ This is where the gym's content is edited: home page text, programs, plans and p
 ## Set up once
 
 1. Make a free account at https://www.sanity.io and create a project (dataset: `production`, public).
-2. Copy the Project ID from https://www.sanity.io/manage and paste it in two places:
+2. The Project ID (y8ztmd1y, project "Gym") is already set in two places:
    - `studio/sanity.project.js` (`projectId`)
    - `index.html`, the line `const SANITY={projectId:''...}` near the end
 3. In https://www.sanity.io/manage, open the project, then API, then CORS origins, and add `https://hira04irshad.github.io` (no credentials needed).
